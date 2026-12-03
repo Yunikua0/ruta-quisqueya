@@ -24,4 +24,16 @@ Web de reserva de transporte turístico en República Dominicana, para clientes 
 - Publicada como artefacto de Claude, usa la base de datos compartida del artefacto: cada cliente ve solo sus reservas y el personal (editores) ve todas. El correo se envía desde el Gmail conectado de quien está en el panel.
 - Abierta en cualquier otro sitio (por ejemplo, en local o en GitHub Pages) funciona en **modo demostración**: los datos se guardan solo en el navegador y se puede cambiar entre vista de cliente y de personal.
 
+## Publicar con GitHub Pages
+
+El repositorio ya está listo: `index.html` en la raíz es un documento HTML completo y `.nojekyll` evita que GitHub lo procese con Jekyll.
+
+1. En GitHub, abre **Settings → Pages**.
+2. En **Build and deployment**, elige **Source: Deploy from a branch**, rama **main** y carpeta **/ (root)**. Guarda.
+3. En uno o dos minutos la web queda en `https://yunikua0.github.io/ruta-quisqueya/`.
+
+GitHub Pages en un repositorio privado necesita un plan de pago (Pro, Team o Enterprise); con el plan gratuito, el repositorio tiene que ser público. La web publicada es pública aunque el repositorio sea privado.
+
+En GitHub Pages la web corre en **modo demostración**: cada visitante ve datos de ejemplo guardados solo en su navegador, puede cambiar entre vista de cliente y de personal, y no se envían correos. Para reservas reales compartidas entre clientes y personal, usa la versión publicada en claude.ai o conecta la página a un servidor propio.
+
 Nombre, teléfonos, conductores y flota son datos de ejemplo; los precios son orientativos.
