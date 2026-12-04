@@ -6,7 +6,7 @@
 <meta name="description" content="Reserva traslados de aeropuerto, excursiones y chófer privado en República Dominicana.">
 <meta property="og:title" content="Ruta Quisqueya">
 <meta property="og:description" content="Reserva traslados de aeropuerto, excursiones y chófer privado en República Dominicana.">
-<meta name="theme-color" content="#0a0a0b">
+<meta name="theme-color" content="#2a1d12">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,13 +17,13 @@
 <title>Ruta Quisqueya</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=EB+Garamond:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday: booking counter for tourists, and a working desk for staff
-   IDEA a Dominican tour-operator counter: the island map with your route drawn on it, in flag blue and red
-   PICTURE live map of the Dominican Republic with the chosen route, airports, distance and time
-   COLOUR white ground, flag navy #002d62 bands, Caribbean turquoise support, flag red accent, sand land
-   TYPE Archivo wide (road-sign lettering) + Figtree
+   IDEA a navigation chart from 1492: parchment, iron-gall ink, rhumb lines, a compass rose and a caravel on your route
+   PICTURE portolan-style chart of the island with the chosen route drawn in cinnabar and the destination lettered large
+   COLOUR parchment #efe3c6, iron-gall ink #2e2116, cinnabar #a3311f, verdigris #3f6e5c, lapis #2b4a7d
+   TYPE IM Fell English SC (display) + EB Garamond (text) + IM Fell English italic (map lettering)
    LAYOUT laptop: title + form left, map + quote right; phone: title, map, form, sticky total bar, bottom tabs */
 :root{color-scheme:dark;--bg:light-dark(#f7f7f6,#0a0a0b);--ink:light-dark(#111113,#f1f1ee);--mut:light-dark(#5d5d63,#97979d);--line:light-dark(#dcdcd8,#232327);--pan:light-dark(#eeeeec,#131315);--blue:light-dark(#0b3d91,#9db8ff);--navy:#0a0a0b;--red:light-dark(#c8102e,#ff5a6a);--sea:light-dark(#08848b,#45d3d0);--seaw:light-dark(#ececea,#101012);--land:light-dark(#d6d5cf,#2b2b30);--landl:light-dark(#b3b1a9,#5c5c63);--ok:light-dark(#17774c,#52d695);--warn:light-dark(#9a5700,#ffb84d);--fd:'Archivo',system-ui,sans-serif;--ft:'Figtree',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
 :root[data-theme=light]{color-scheme:light}
@@ -245,6 +245,90 @@ dialog::backdrop{background:rgba(3,12,28,.55)}
 @media(max-width:900px){.nav{display:none}.tools{margin-left:auto}.tabbar{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:24;background:color-mix(in srgb,var(--bg) 64%,transparent);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);border-top:1px solid color-mix(in srgb,var(--ink) 11%,transparent);padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px))}.tabbar a{color:var(--ink);opacity:.6;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:600;padding:4px 0;min-height:48px;position:relative}.tabbar a[aria-current=page]{opacity:1}.tabbar a[aria-current=page] svg{color:var(--red)}.tabbar svg{width:22px;height:22px}.tabbar .dot{position:absolute;top:0;left:calc(50% + 6px);margin:0}body{padding-bottom:76px}}
 @media(max-width:600px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.grid3{grid-template-columns:minmax(0,1fr)}.ctrs{grid-template-columns:minmax(0,1fr)}.vehs{grid-template-columns:repeat(2,minmax(0,1fr))}.trip{grid-template-columns:minmax(0,1fr)}.trip .amt{text-align:left}.prog div{font-size:12px}table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-size:13px}.ag{grid-template-columns:auto minmax(0,1fr)}.ag>:last-child{grid-column:2}.brand small{display:none}.brand{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.tok{display:none}}
+/* ===== Tema: carta de navegación de 1492 ===== */
+:root{color-scheme:light;--bg:#efe3c6;--pan:#e5d4ae;--ink:#2e2116;--mut:#6b5638;--line:#c4ad83;--blue:#2b4a7d;--red:#a3311f;--sea:#3f6e5c;--seaw:#e9dcbc;--land:#dcc594;--landl:#4a3520;--navy:#2a1d12;--ok:#3f6e3a;--warn:#93630f;--gold:#a8822e;
+ --fd:'IM Fell English SC',Georgia,serif;--ft:'EB Garamond',Georgia,serif;--fi:'IM Fell English',Georgia,serif;--mono:'EB Garamond',Georgia,serif;
+ --paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .12 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23b%29'/%3E%3C/svg%3E");--neat:repeating-linear-gradient(90deg,var(--ink) 0 22px,var(--bg) 22px 44px)}
+body{background:var(--paper),var(--bg);font-size:17px;line-height:1.5}
+h1,h2,h3{font-weight:400;letter-spacing:.01em;font-stretch:100%}
+h1{font-size:clamp(32px,4.4vw,48px)}h2{font-size:clamp(28px,3.4vw,36px)}h3{font-size:21px}
+.bk1 h1{font-size:clamp(28px,3.4vw,38px)}
+a{color:var(--blue)}
+/* cabecera de tinta con el borde a cuadros de las cartas */
+.top{background:var(--paper),var(--navy);border-bottom:0;color:#efe3c6}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:7px;background:repeating-linear-gradient(90deg,var(--navy) 0 22px,#efe3c6 22px 44px);border-block:1px solid var(--navy)}
+.brand{font-family:var(--fd);font-weight:400;font-size:23px;letter-spacing:.02em;color:#efe3c6}
+.nav a{color:#efe3c6;font-weight:500;font-size:17px}
+.nav a[aria-current=page]{box-shadow:inset 0 -2px 0 #d4593f}
+.cur{font:500 15px var(--ft);border-color:rgba(239,227,198,.35);color:#efe3c6;border-radius:3px}
+.strip{background:transparent;font-size:15px}
+.strip.demo{padding-top:14px}
+.seg{border-radius:3px;background:var(--pan);border-color:var(--line)}
+.seg button{border-radius:2px;color:var(--mut);font-weight:500}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+/* escenario: la carta */
+.stage{--land:#dcc594;--landl:#4a3520;--seaw:#ecdcb6;background:radial-gradient(ellipse 75% 70% at 50% 48%,rgba(0,0,0,0) 55%,rgba(92,58,22,.3) 100%),var(--paper),#ecdcb6;color:var(--ink);height:clamp(340px,60vh,600px)}
+.stage::after{content:"";position:absolute;inset:12px;z-index:3;pointer-events:none;border:1px solid var(--ink);
+ background:repeating-linear-gradient(90deg,var(--ink) 0 20px,transparent 20px 40px) top left/100% 5px no-repeat,repeating-linear-gradient(90deg,var(--ink) 0 20px,transparent 20px 40px) bottom left/100% 5px no-repeat,repeating-linear-gradient(180deg,var(--ink) 0 20px,transparent 20px 40px) top left/5px 100% no-repeat,repeating-linear-gradient(180deg,var(--ink) 0 20px,transparent 20px 40px) top right/5px 100% no-repeat;
+ outline:1px solid var(--ink);outline-offset:-7px}
+.stage .fig path[fill="var(--land)"]{fill:var(--land);stroke:var(--ink)}
+.stage .fig svg text{stroke:#ecdcb6;stroke-width:5px;paint-order:stroke}
+.stage .word{font-family:var(--fd);font-weight:400;font-stretch:100%;letter-spacing:.08em;line-height:.9;color:var(--ink);opacity:.82;top:33%}
+.stage .obj{inset:0;animation:none}
+.stage .shade{display:none}
+.stage .c{font:italic 400 15px/1.35 var(--fi);color:var(--mut);z-index:4}
+.stage .c b{font:600 16px/1.3 var(--ft);color:var(--ink)}
+.stage .tl,.stage .tr{top:30px}.stage .bl,.stage .br{bottom:30px}
+.stage .tl,.stage .bl{left:max(5vw,34px)}.stage .tr,.stage .br{right:max(5vw,34px)}
+.stage .ship{transform-box:fill-box;transform-origin:50% 90%;animation:rock 4.5s ease-in-out infinite}
+.stage .drawm{animation:draw 1.4s ease-out forwards}
+@keyframes rock{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-2px)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.stage .ship,.stage .drawm{animation:none}.stage .drawm{stroke-dashoffset:0}}
+@media(max-width:600px){.stage .word{top:30%}.stage .c{font-size:13px}.stage .c b{font-size:15px}.stage .tl,.stage .bl{left:30px}.stage .tr,.stage .br{right:30px}}
+/* barra del total: un recuadro de pergamino con doble filete */
+.glass{background:var(--paper),var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--ink);box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4px var(--ink),0 10px 28px rgba(46,33,22,.28)}
+.qbar{border-radius:3px}
+.qbar b,.qt b{font-family:var(--fd);font-weight:400;font-size:28px}
+.qbar small{font:italic 400 14px var(--fi)}
+/* piezas del formulario */
+.svc button,.veh,.ex,.pay label,.ctr,.f input,.f select,.f textarea,.box,.xc,.remind,.addf,.ntf,.warn,.drv,.empty,.done{border-radius:3px}
+.svc button,.veh,.ex,.pay label,.ctr{background:color-mix(in srgb,var(--bg) 70%,#fff);border-color:var(--line)}
+.svc button{font-family:var(--fd);font-weight:400;font-size:18px}
+.svc button span{font-family:var(--ft);font-style:italic}
+.svc button[aria-pressed=true],.veh[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink),inset 0 0 0 4px var(--bg),inset 0 0 0 5px var(--ink);background:var(--bg)}
+.f>span{font:italic 400 16px var(--fi)}
+.f input,.f select,.f textarea{background:color-mix(in srgb,var(--bg) 55%,#fff);border-color:#b39c71}
+.steps div{font-family:var(--fd);font-weight:400;font-size:16px;border-top-width:3px}
+.steps div.dn{border-color:var(--ink)}
+.veh svg{color:var(--ink)}
+.ctr button{border-radius:3px;background:var(--bg)}
+.btn{font-family:var(--fd);font-weight:400;font-size:19px;letter-spacing:.03em;border-radius:3px;color:#f6ecd3;box-shadow:inset 0 0 0 1px rgba(255,240,210,.18),0 1px 0 rgba(46,33,22,.35)}
+.btn.sm{font-size:16px}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.blue{background:var(--ink);color:var(--bg)}
+.qc{border-top:1px solid var(--ink)}
+.ql{border-bottom:1px dotted var(--line)}
+.code,.big,.kpi b,.ag .t,.trip .amt b,.xc .ft b,.trip .rt{font-family:var(--fd);font-weight:400;font-stretch:100%}
+.kpi small,.trip .sub,.ag .sub{font-family:var(--ft)}
+.kpi small{font:italic 400 15px var(--fi)}
+.day h3,th{border-bottom-color:var(--ink)}
+.tag{border-radius:2px;font-family:var(--ft);font-weight:600}
+.st{border-radius:2px;font-family:var(--fd);font-weight:400;font-size:14px;letter-spacing:.03em;color:#f6ecd3}
+.s-pendiente{background:#93630f}.s-confirmada{background:#2b4a7d}.s-asignada{background:#3f6e5c}.s-en_camino{background:#5d3557}.s-completada{background:#3f6e3a}.s-cancelada{background:#a3311f}
+.s-pendiente,.s-confirmada,.s-asignada,.s-completada,.s-cancelada{color:#f6ecd3}
+.dot,.tag.new{background:var(--red)}
+.prog div.on{border-color:var(--ink)}
+.xc .mm{background:var(--paper),var(--seaw);border-bottom:1px solid var(--line)}
+.drv,.box,.remind,.addf,.ntf{background:color-mix(in srgb,var(--pan) 70%,transparent)}
+summary{font-family:var(--fd);font-weight:400;font-size:20px}
+dialog{border-radius:3px;background:var(--paper),var(--bg);border:1px solid var(--ink)}
+dialog::backdrop{background:rgba(42,29,18,.55)}
+.dh{background:var(--paper),var(--navy);color:#efe3c6}
+.dh h3{font-size:22px}
+.foot{background:var(--paper),var(--navy);color:#e3d3b0}
+.foot b{color:#efe3c6;font-family:var(--fd);font-weight:400;font-size:19px}
+@media(max-width:900px){.tabbar{background:var(--paper),var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-top:1px solid var(--ink)!important}.tabbar a{color:var(--ink);opacity:.62;font-family:var(--ft)}.tabbar a[aria-current=page]{opacity:1}.qbar{border-radius:3px 3px 0 0}}
 </style>
 </head>
 <body>
@@ -269,7 +353,6 @@ dialog::backdrop{background:rgba(3,12,28,.55)}
 <section class="view" id="v-reservar">
   <div class="stage" id="stage">
     <div class="word" id="stWord" aria-hidden="true"></div>
-    <div class="shade" aria-hidden="true"></div>
     <div class="obj"><div class="fig" id="map" role="img" aria-label="Mapa"></div></div>
     <div class="c tl"><span data-i="sRuta">Ruta</span><b id="rsR">—</b></div>
     <div class="c tr"><span data-i="sDist">Distancia</span><b id="rsK">—</b></div>
@@ -518,18 +601,57 @@ const mapEl=$('#map');
 /* nombre corto del destino para el titular gigante del escenario */
 const WORD={saona:'Saona',ballenas:'Samaná',colonial:'Santo Domingo',hoyoazul:'Hoyo Azul',buggies:'Macao',haitises:'Los Haitises',charcos:'Damajagua',jarabacoa:'Jarabacoa'};
 const wordOf=p=>!p?'':EXC.find(e=>e.id===p.id)?WORD[p.id]||nm(p):(p.short||nm(p));
-function fitWord(){const el=$('#stWord'),st=$('#stage');if(!el||!st)return;const sp=el.firstChild;if(!sp)return;el.style.fontSize='100px';const w=sp.offsetWidth||1;el.style.fontSize=Math.min(100*st.clientWidth*.94/w,st.clientHeight*.5)+'px'}
+function fitWord(){const el=$('#stWord'),st=$('#stage');if(!el||!st)return;const sp=el.firstChild;if(!sp)return;el.style.fontSize='100px';const w=sp.offsetWidth||1;el.style.fontSize=Math.min(100*st.clientWidth*.8/w,st.clientHeight*.3)+'px'}
+/* Carta de 1492: rosa de los vientos y líneas de rumbo (negro, verde y rojo, como en los portulanos),
+   costa con líneas de agua, la ruta trazada a pluma y una carabela que se mece en medio. */
+let lastRoute='';
+function rose(x,y,r){
+  let g=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">`;
+  g+=`<circle r="${r*1.02}" fill="none" stroke="var(--ink)" stroke-width="1"/><circle r="${r*.9}" fill="none" stroke="var(--ink)" stroke-width=".6"/>`;
+  for(let i=0;i<32;i++){const a=i*Math.PI/16;g+=`<line x1="${(Math.sin(a)*r*.9).toFixed(1)}" y1="${(-Math.cos(a)*r*.9).toFixed(1)}" x2="${(Math.sin(a)*r*(i%2?.96:1.02)).toFixed(1)}" y2="${(-Math.cos(a)*r*(i%2?.96:1.02)).toFixed(1)}" stroke="var(--ink)" stroke-width=".6"/>`}
+  const pt=(a,len,w,dark)=>{const s=Math.sin(a),c=Math.cos(a),px=Math.sin(a+Math.PI/2),py=-Math.cos(a+Math.PI/2);const tip=[s*len,-c*len],L=[px*w,py*w],Rr=[-px*w,-py*w];
+    return`<path d="M0 0L${L[0].toFixed(1)} ${L[1].toFixed(1)}L${tip[0].toFixed(1)} ${tip[1].toFixed(1)}Z" fill="${dark?'var(--ink)':'#f3e7cb'}" stroke="var(--ink)" stroke-width=".7"/><path d="M0 0L${Rr[0].toFixed(1)} ${Rr[1].toFixed(1)}L${tip[0].toFixed(1)} ${tip[1].toFixed(1)}Z" fill="${dark?'#f3e7cb':'var(--ink)'}" stroke="var(--ink)" stroke-width=".7"/>`};
+  for(let i=0;i<8;i++){const a=(i*2+1)*Math.PI/8;g+=pt(a,r*.5,r*.07,i%2)}
+  for(let i=0;i<4;i++){const a=(i*2+1)*Math.PI/4;g+=pt(a,r*.66,r*.1,1)}
+  for(let i=0;i<4;i++){const a=i*Math.PI/2;g+=pt(a,r*.95,r*.13,0)}
+  /* flor de lis estilizada al norte y cruz al este, como en las cartas de la época */
+  g+=`<path d="M0 ${-r*1.1}c${r*.05} ${-r*.08} ${r*.12} ${-r*.1} ${r*.1} ${-r*.2}c${-r*.06} ${r*.03} ${-r*.08} ${r*.02} ${-r*.1} ${-r*.08}c${-r*.02} ${r*.1} ${-r*.04} ${r*.11} ${-r*.1} ${r*.08}c${-r*.02} ${r*.1} ${r*.05} ${r*.12} ${r*.1} ${r*.2}z" fill="var(--red)"/>`;
+  g+=`<path d="M${r*1.08} 0h${r*.16}M${r*1.16} ${-r*.08}v${r*.16}" stroke="var(--red)" stroke-width="2"/>`;
+  return g+`<circle r="${r*.05}" fill="var(--red)"/></g>`;
+}
+function rhumbs(x,y,W,H,n){const Lr=Math.hypot(W,H);let g='';const col=['var(--ink)','#3f6e5c','#a3311f','#3f6e5c'];
+  for(let i=0;i<n;i++){const a=i*2*Math.PI/n;g+=`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x+Math.sin(a)*Lr).toFixed(1)}" y2="${(y-Math.cos(a)*Lr).toFixed(1)}" stroke="${col[i%4]}" stroke-width="${i%4?.55:.8}" stroke-opacity="${i%4?.38:.45}"/>`}
+  return g}
+const SHIP=`<g class="ship"><path d="M-16 6h32l-6 7h-21z" fill="#6a4524" stroke="var(--ink)" stroke-width="1"/><path d="M-12 6v-22M1 6v-27M12 6v-17" stroke="var(--ink)" stroke-width="1.3"/>
+ <path d="M-11-17q6 6 0 14h-1z" fill="#f3e7cb" stroke="var(--ink)" stroke-width=".9"/><path d="M2-23q9 9 0 21h-1z" fill="#f3e7cb" stroke="var(--ink)" stroke-width=".9"/><path d="M13-14q5 5 0 11h-1z" fill="#f3e7cb" stroke="var(--ink)" stroke-width=".9"/>
+ <path d="M4-16v8M1.5-12h6" stroke="var(--red)" stroke-width="1.6"/><path d="M1-27l7 2.5-7 2.5" fill="var(--red)"/>
+ <path d="M-22 16q4-3 8 0t8 0M6 16q4-3 8 0t8 0" fill="none" stroke="var(--ink)" stroke-width=".9"/></g>`;
 function drawMap(){
   const W=mapEl.clientWidth,H=mapEl.clientHeight;if(!W||!H)return;
-  const P=proj(W,H,W<520?10:18);const[a,b]=route();
+  const mob=W<600,box=mob?[W*.06,H*.4,W*.88,H*.41]:[W*.2,H*.4,W*.6,H*.47];
+  const P0=proj(box[2],box[3],8),P=(lo,la)=>{const q=P0(lo,la);return[q[0]+box[0],q[1]+box[1]]};
+  const[a,b]=route();
   const wd=wordOf(b||a),el=$('#stWord');if(el&&el.dataset.w!==wd){el.dataset.w=wd;el.innerHTML=`<span>${esc(wd)}</span>`}fitWord();
-  /* la isla es el objeto: sin olas, rótulos ni marcadores; solo la ruta y sus dos extremos */
-  let s=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55555d"/><stop offset=".55" stop-color="#2a2a2f"/><stop offset="1" stop-color="#18181b"/></linearGradient></defs>`+landSvg(P);
+  const rx=mob?W*.5:W*.13,ry=mob?H*.885:H*.7,rr=Math.min(W,H)*(mob?.075:.1);
+  let s=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">`;
+  s+=rhumbs(rx,ry,W,H,32)+rhumbs(W*.86,H*.22,W,H,16);
+  /* olitas de los mares, a mano */
+  [[.33,.17],[.41,.22],[.6,.16],[.68,.24],[.79,.4],[.9,.62],[.08,.4],[.46,.9],[.58,.94],[.27,.93]].forEach(([u,v],k)=>{const x=W*u,y=H*v;if(mob&&v>.8&&u<.35)return;s+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)}q4 -4 8 0t8 0" fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width=".9"/>`});
+  const d=pth(P,COAST.concat(BORDER.slice(1)),1),ds=pth(P,SAONA,1);
+  [[22,.06],[14,.09],[7,.14]].forEach(([w,o])=>{s+=`<path d="${d}${ds}" fill="none" stroke="var(--ink)" stroke-opacity="${o}" stroke-width="${w}" stroke-linejoin="round"/>`});
+  s+=`<path d="${d}" fill="var(--land)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"/><path d="${ds}" fill="var(--land)" stroke="var(--ink)" stroke-width="1.1"/>`;
+  const[ox,oy]=P(-69.1,20.05),[sx,sy]=P(-70.7,17.72);
+  s+=`<text x="${ox.toFixed(1)}" y="${oy.toFixed(1)}" font-family="IM Fell English, serif" font-style="italic" font-size="${mob?14:17}" fill="var(--ink)" text-anchor="middle" letter-spacing="2">${L('Mar Océano','Ocean Sea')}</text>`;
+  s+=`<text x="${sx.toFixed(1)}" y="${sy.toFixed(1)}" font-family="IM Fell English, serif" font-style="italic" font-size="${mob?14:17}" fill="var(--ink)" text-anchor="middle" letter-spacing="2">${L('Mar Caribe','Caribbean Sea')}</text>`;
+  s+=rose(rx,ry,rr);
   if(a&&b&&a!==b){
     const[x1,y1]=P(a.lon,a.lat),[x2,y2]=P(b.lon,b.lat);const dx=x2-x1,dy=y2-y1,Ln=Math.hypot(dx,dy)||1,o=Math.min(60,Ln*.3);const cx=(x1+x2)/2-dy/Ln*o,cy=(y1+y2)/2-dx/Ln*o;
-    s+=`<path d="M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/>`;
-    s+=`<circle cx="${x1}" cy="${y1}" r="5" fill="#f1f1ee"/><circle cx="${x2}" cy="${y2}" r="6.5" fill="var(--red)" stroke="#f1f1ee" stroke-width="2"/>`;
-  }else if(a){const[x,y]=P(a.lon,a.lat);s+=`<circle cx="${x}" cy="${y}" r="${Math.max(22,W*.06)}" fill="none" stroke="var(--red)" stroke-width="2"/><circle cx="${x}" cy="${y}" r="6.5" fill="var(--red)" stroke="#f1f1ee" stroke-width="2"/>`}
+    const rp=`M${x1.toFixed(1)} ${y1.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`,key=(a.id||'')+'>'+(b.id||''),anim=key!==lastRoute;lastRoute=key;
+    s+=`<mask id="rv" maskUnits="userSpaceOnUse"><path d="${rp}" fill="none" stroke="#fff" stroke-width="10" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${anim?1:0}" class="${anim?'drawm':''}"/></mask>`;
+    s+=`<path d="${rp}" fill="none" stroke="var(--red)" stroke-width="2.4" stroke-dasharray="7 5" stroke-linecap="round" mask="url(#rv)"/>`;
+    s+=`<circle cx="${x1}" cy="${y1}" r="4.5" fill="var(--ink)"/><circle cx="${x2}" cy="${y2}" r="7" fill="none" stroke="var(--red)" stroke-width="1.6"/><circle cx="${x2}" cy="${y2}" r="3.2" fill="var(--red)"/>`;
+    const mx=(x1+2*cx+x2)/4,my=(y1+2*cy+y2)/4;s+=`<g transform="translate(${mx.toFixed(1)} ${(my-6).toFixed(1)}) scale(${mob?.9:1.15})">${SHIP}</g>`;
+  }else if(a){lastRoute='';const[x,y]=P(a.lon,a.lat);s+=`<circle cx="${x}" cy="${y}" r="${Math.max(20,W*.045)}" fill="none" stroke="var(--red)" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="${x}" cy="${y}" r="3.5" fill="var(--red)"/><g transform="translate(${(x+Math.max(34,W*.06)).toFixed(1)} ${(y-4).toFixed(1)}) scale(${mob?.9:1.15})">${SHIP}</g>`}
   mapEl.innerHTML=s+'</svg>';
 }
 const mapRO=new ResizeObserver(drawMap);mapRO.observe(mapEl);if(document.fonts)document.fonts.ready.then(fitWord);
@@ -863,12 +985,12 @@ $('#langBtn').addEventListener('click',()=>{lang=lang==='en'?'es':'en';try{local
 applyStatic();route2();changed();init();
 }
 </script>
-<div id="rqUpd" role="status" hidden style="position:fixed;z-index:60;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top,0px));display:flex;gap:12px;align-items:center;padding:8px 8px 8px 16px;border-radius:14px;background:rgba(20,20,22,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.12);color:#f1f1ee;font:500 14px/1.3 'Figtree',system-ui,sans-serif;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.4)"><span id="rqUpdT"></span><button id="rqUpdB" style="border:0;border-radius:10px;padding:8px 14px;background:#f1f1ee;color:#0a0a0b;font:700 14px 'Figtree',system-ui,sans-serif;cursor:pointer"></button></div>
+<div id="rqUpd" role="status" hidden style="position:fixed;z-index:60;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top,0px));display:flex;gap:12px;align-items:center;padding:8px 8px 8px 16px;border-radius:3px;background:#efe3c6;border:1px solid #2e2116;outline:1px solid #2e2116;outline-offset:-4px;color:#2e2116;font:italic 400 16px/1.3 'IM Fell English',Georgia,serif;white-space:nowrap;box-shadow:0 10px 30px rgba(42,29,18,.35)"><span id="rqUpdT"></span><button id="rqUpdB" style="border:0;border-radius:3px;padding:8px 14px;background:#a3311f;color:#f6ecd4;font:400 15px 'IM Fell English SC',Georgia,serif;cursor:pointer"></button></div>
 <script>
 /* App instalable: registra el service worker y avisa cuando hay una versión nueva publicada.
    BUILD lo escribe el script de publicación; version.json tiene el de la última versión subida. */
 (()=>{
-  const BUILD='20261204022730';
+  const BUILD='20261204023845';
   if(!('serviceWorker' in navigator)||!/^(https:|http:\/\/localhost)/.test(location.href))return;
   let reg=null,shown=false,reloading=false;
   const en=()=>document.documentElement.lang==='en';
