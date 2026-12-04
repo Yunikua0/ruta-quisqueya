@@ -1,0 +1,11 @@
+{
+  "name": "Carabela Tours",
+  "initials": "CT",
+  "tagline_es": "Traslados y excursiones · República Dominicana",
+  "tagline_en": "Transfers and excursions · Dominican Republic",
+  "whatsapp": "+1 (809) 555-0199",
+  "email": "reservas@carabelatours.example",
+  "code_prefix": "CT-",
+  "storage_prefix": "ct-",
+  "url": "https://yunikua0.github.io/ruta-quisqueya/presentacion/"
+}
