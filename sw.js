@@ -3,7 +3,7 @@
      Solo si no hay conexión se muestra la última copia guardada.
    - Fuentes, iconos y librerías se sirven de la copia guardada y se refrescan en segundo plano.
    Cambia VERSION en cada publicación que toque este archivo. */
-const VERSION = 'rq-2026-12-04b';
+const VERSION = 'rq-2026-12-04c';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -12,7 +12,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k !== VERSION) await caches.delete(k);
+    for (const k of await caches.keys()) if (k !== VERSION && k.startsWith('rq-')) await caches.delete(k); /* no toca la caché de /presentacion/ */
     await self.clients.claim();
   })());
 });
@@ -27,6 +27,9 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.pathname.endsWith('/version.json')) return; /* siempre de la red: dice si hay versión nueva */
+
+  /* /presentacion/ tiene su propio service worker */
+  if (url.pathname.includes('/presentacion/')) return;
 
   if (req.mode === 'navigate') {
     e.respondWith((async () => {

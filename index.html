@@ -329,6 +329,33 @@ dialog::backdrop{background:rgba(42,29,18,.55)}
 .foot{background:var(--paper),var(--navy);color:#e3d3b0}
 .foot b{color:#efe3c6;font-family:var(--fd);font-weight:400;font-size:19px}
 @media(max-width:900px){.tabbar{background:var(--paper),var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-top:1px solid var(--ink)!important}.tabbar a{color:var(--ink);opacity:.62;font-family:var(--ft)}.tabbar a[aria-current=page]{opacity:1}.qbar{border-radius:3px 3px 0 0}}
+/* ===== Panel del personal: estilo sobrio, sin adornos, para trabajar rápido ===== */
+body.staffv{--bg:#f7f5f0;--pan:#efebe3;--ink:#1e1b17;--mut:#5f584d;--line:#ddd6c8;--navy:#2a1d12;--paper:none;
+ --fd:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--ft:var(--fd);--fi:var(--fd);
+ background:var(--bg);font-family:var(--fd);font-variant-numeric:tabular-nums}
+body.staffv .top::after{display:none}
+body.staffv :is(h1,h2,h3,summary,.btn,.st,.code,.big,.kpi b,.ag .t,.trip .amt b,.day h3,.brand span,.foot b,.dh h3){font-weight:600;letter-spacing:0;font-variant:normal;text-transform:none}
+body.staffv :is(h1,h2){font-size:clamp(24px,3vw,30px)}
+body.staffv .kpi b{font-size:28px}
+@media(max-width:600px){body.staffv .kpis{grid-template-columns:1fr 1fr}body.staffv .kpi b{font-size:22px}}
+body.staffv :is(.kpi small,.f>span,.c,.qbar small,.brand small){font-style:normal}
+body.staffv .kpi small{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+body.staffv .btn{font-size:15px;border-radius:8px;box-shadow:none}
+body.staffv .btn.sm{font-size:14px}
+body.staffv .st{font-size:12px;border-radius:999px;padding-inline:10px}
+body.staffv .tag{border-radius:999px}
+body.staffv :is(.box,.remind,.addf,.ntf,.drv,.warn,.empty,.f input,.f select,.f textarea,.seg,.seg button,dialog,.ctr,.ctr button){border-radius:8px}
+body.staffv :is(.box,.remind,.addf,.ntf,.drv){background:#fff;border-color:var(--line)}
+body.staffv .f input,body.staffv .f select,body.staffv .f textarea{background:#fff;border-color:#cfc6b5}
+body.staffv .day h3,body.staffv th{border-bottom:1px solid var(--line)}
+body.staffv dialog{background:#fff;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.2)}
+body.staffv dialog::backdrop{background:rgba(20,16,12,.45)}
+body.staffv .dh{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+body.staffv .dh button{border-color:var(--line);color:var(--ink)}
+body.staffv .foot{background:var(--navy)}
+@media(max-width:900px){body.staffv .tabbar{background:#fff!important;border-top:1px solid var(--line)!important}body.staffv .tabbar a{font-family:var(--fd)}}
+.guide ol{margin:6px 0 4px;padding-left:1.4em}.guide li{margin:6px 0;line-height:1.5}.guide li::marker{color:var(--red);font-weight:600}
+.guidewrap{max-width:820px}
 </style>
 </head>
 <body>
@@ -381,7 +408,7 @@ dialog::backdrop{background:rgba(42,29,18,.55)}
 <section class="view" id="v-ayuda" hidden><div class="band"><div class="wrap help" id="help"></div></div></section>
 
 <section class="view" id="v-panel" hidden><div class="band"><div class="wrap">
-  <div class="head"><div><h2 data-i="pH">Panel del personal</h2><p class="lede" data-i="pL">Reservas, agenda de recogidas, avisos a clientes, flota y tarifas.</p></div><span class="seg ptabs" id="ptabs"><button data-pt="agenda" data-i="ptA">Agenda</button><button data-pt="reservas" data-i="ptR">Reservas</button><button data-pt="equipo" data-i="ptE">Flota y equipo</button><button data-pt="ajustes" data-i="ptS">Tarifas y avisos</button></span></div>
+  <div class="head"><div><h2 data-i="pH">Panel del personal</h2><p class="lede" data-i="pL">Reservas, agenda de recogidas, avisos a clientes, flota y tarifas.</p></div><span class="seg ptabs" id="ptabs"><button data-pt="agenda" data-i="ptA">Agenda</button><button data-pt="reservas" data-i="ptR">Reservas</button><button data-pt="equipo" data-i="ptE">Flota y equipo</button><button data-pt="ajustes" data-i="ptS">Tarifas y avisos</button><button data-pt="guia" data-i="ptG">Guía</button></span></div>
   <div class="kpis" id="kpis"></div>
   <div id="pbody"></div>
 </div></div></section>
@@ -411,7 +438,7 @@ dialog::backdrop{background:rgba(42,29,18,.55)}
 const browserLang=()=>String(navigator.language||'es').toLowerCase().startsWith('es')?'es':'en';
 let lang=browserLang();try{lang=localStorage.getItem('rq-lang')||lang}catch(e){}
 const L=(es,en)=>lang==='en'?en:es;
-const I18N={tagline:['Transporte turístico · República Dominicana','Tourist transport · Dominican Republic'],nReservar:['Reservar','Book'],nExc:['Excursiones','Excursions'],nExcS:['Excursiones','Tours'],nViajes:['Mis viajes','My trips'],nAyuda:['Ayuda','Help'],nPanel:['Panel del personal','Staff panel'],nPanelS:['Panel','Staff'],
+const I18N={ptG:['Guía','Guide'],tagline:['Transporte turístico · República Dominicana','Tourist transport · Dominican Republic'],nReservar:['Reservar','Book'],nExc:['Excursiones','Excursions'],nExcS:['Excursiones','Tours'],nViajes:['Mis viajes','My trips'],nAyuda:['Ayuda','Help'],nPanel:['Panel del personal','Staff panel'],nPanelS:['Panel','Staff'],
  demoTxt:['Modo demostración: los datos se guardan solo en este navegador.','Demo mode: data is saved only in this browser.'],asClient:['Ver como cliente','View as customer'],asStaff:['Ver como personal','View as staff'],
  h1:['Reserva tu transporte en República Dominicana','Book your ride in the Dominican Republic'],sPax:['Pasajeros','Passengers'],lede:['Traslados de aeropuerto, excursiones y chófer privado. Precio cerrado con peajes incluidos, conductores con licencia de turismo y seguimiento de tu vuelo.','Airport transfers, excursions and private drivers. Fixed prices with tolls included, licensed tourism drivers and live flight tracking.'],
  sRuta:['Ruta','Route'],sDist:['Distancia','Distance'],sTiempo:['Tiempo aprox.','Approx. time'],
@@ -819,8 +846,62 @@ const FAQ=[['¿Cómo encuentro a mi conductor en el aeropuerto?','Al salir de ad
  ['¿Puedo pagar en pesos dominicanos?','Sí. Aceptamos efectivo en dólares o pesos al conductor, transferencia bancaria o un enlace de pago con tarjeta que te enviamos por WhatsApp o correo.','Can I pay in Dominican pesos?','Yes. We accept cash in dollars or pesos to the driver, bank transfer, or a card payment link sent by WhatsApp or email.'],
  ['¿Llevan sillas para niños?','Sí, pídelas en el paso de extras. Para menores de 2 años el asiento es gratis; la silla cuesta US$10.','Do you have child seats?','Yes, add them in the extras step. Under-2s ride free; a child seat is US$10.'],
  ['¿Incluye propina?','No. La propina es opcional; lo habitual es entre US$5 y US$10 por traslado si el servicio te gustó.','Is a tip included?','No. Tipping is optional; US$5 to US$10 per transfer is typical if you liked the service.']];
+/* ---------- guías de uso (clientes en Ayuda, personal en el panel) ---------- */
+const GUIDE_C=[
+ ['Reservar un traslado o excursión','Book a transfer or excursion',[
+  ['En «Reservar», elige el tipo: aeropuerto, excursión, entre ciudades o chófer por horas.','In «Book», choose the type: airport, excursion, city to city or hourly driver.'],
+  ['Indica origen y destino. En aeropuerto, di si llegas o sales y escribe tu número de vuelo: calculamos la hora de recogida por ti.','Enter pickup and destination. For airports, say whether you arrive or depart and type your flight number: we work out the pickup time for you.'],
+  ['Elige fecha, hora y número de pasajeros. Marca «Ida y vuelta» si quieres también el regreso (10 % de descuento).','Choose date, time and passengers. Tick «Round trip» to add the return (10% off).'],
+  ['Pulsa «Continuar», elige el vehículo y los extras que necesites (silla infantil, equipaje especial, parada en supermercado…).','Tap «Continue», pick the vehicle and any extras (child seat, special luggage, grocery stop…).'],
+  ['Escribe tu nombre, WhatsApp con el prefijo de tu país, correo y hotel. Si tienes un código promocional, ponlo aquí.','Enter your name, WhatsApp with your country code, email and hotel. Add a promo code here if you have one.'],
+  ['Elige cómo pagar (efectivo al conductor, transferencia o enlace de pago con tarjeta), acepta la política de cancelación y confirma.','Choose how to pay (cash to the driver, bank transfer or card payment link), accept the cancellation policy and confirm.'],
+  ['Las reservas se hacen con al menos 3 horas de antelación. Para algo más urgente, escríbenos por WhatsApp.','Bookings need at least 3 hours\' notice. For anything sooner, message us on WhatsApp.']]],
+ ['Seguir tu viaje','Follow your trip',[
+  ['Abre «Mis viajes»: ahí ves el estado (pendiente, confirmada, conductor asignado, en camino, completada).','Open «My trips» to see the status (pending, confirmed, driver assigned, on the way, completed).'],
+  ['Cuando asignemos tu conductor verás su nombre, su WhatsApp, el vehículo y la placa.','Once a driver is assigned you will see their name, WhatsApp, vehicle and plate.'],
+  ['Un punto rojo en «Mis viajes» indica que hay novedades. También te avisamos por correo o WhatsApp.','A red dot on «My trips» means there is news. We also notify you by email or WhatsApp.'],
+  ['Pulsa «Ver comprobante» y enséñalo al conductor al subir: lleva tu código de reserva y un QR.','Tap «View voucher» and show it to the driver when boarding: it has your booking code and a QR.']]],
+ ['Cancelar o valorar','Cancel or rate',[
+  ['Para cancelar, abre el viaje en «Mis viajes» y pulsa «Cancelar». Es gratis hasta 24 horas antes de la recogida.','To cancel, open the trip in «My trips» and tap «Cancel». It is free up to 24 hours before pickup.'],
+  ['Para cambiar fecha, hora o pasajeros, escríbenos por WhatsApp con tu código de reserva.','To change date, time or passengers, message us on WhatsApp with your booking code.'],
+  ['Al terminar el viaje, pulsa «Valorar el viaje» y déjanos tus estrellas y un comentario.','After the trip, tap «Rate this trip» and leave stars and a comment.']]],
+ ['Otras opciones','Other options',[
+  ['Arriba puedes cambiar el idioma (español o inglés) y la moneda (US$ o RD$).','At the top you can switch language (Spanish or English) and currency (US$ or RD$).'],
+  ['Instala la app en el móvil. iPhone: en Safari, Compartir → «Añadir a pantalla de inicio». Android: en Chrome, menú ⋮ → «Instalar app».','Install the app on your phone. iPhone: in Safari, Share → «Add to Home Screen». Android: in Chrome, menu ⋮ → «Install app».'],
+  ['Tus reservas quedan guardadas en este navegador o dispositivo. Usa siempre el mismo para verlas.','Your bookings are saved on this browser or device. Use the same one to see them.']]]];
+const GUIDE_S=[
+ ['Rutina diaria recomendada','Recommended daily routine',[
+  ['Al empezar, abre «Agenda»: arriba tienes los servicios de hoy, los que faltan por confirmar, los que no tienen conductor y lo que queda por cobrar.','When you start, open «Schedule»: at the top you see today\'s services, unconfirmed bookings, those without a driver and what is left to collect.'],
+  ['Revisa las reservas en «Pendiente» y confírmalas o asígnalas cuanto antes.','Review bookings marked «Pending» and confirm or assign them as soon as possible.'],
+  ['Por la tarde, envía los «Recordatorios de mañana» a los clientes del día siguiente.','In the afternoon, send «Tomorrow’s reminders» to the next day\'s customers.'],
+  ['Al terminar cada servicio, márcalo como «Completada» y, si se cobró, marca «Cobrado».','When each service ends, mark it «Completed» and, if it was paid, tick «Paid».']]],
+ ['Gestionar una reserva','Manage a booking',[
+  ['Pulsa «Asignar» o «Ver» en la reserva para abrir su ficha con todos los datos del cliente, vuelo, hotel y extras.','Tap «Assign» or «Open» on a booking to open its card with customer, flight, hotel and extras.'],
+  ['Cambia el «Estado» según avance: Pendiente → Confirmada → Conductor asignado → En camino → Completada (o Cancelada).','Update the «Status» as it progresses: Pending → Confirmed → Driver assigned → On the way → Completed (or Cancelled).'],
+  ['Elige «Conductor» y «Vehículo». En ida y vuelta puedes asignar uno distinto para la vuelta.','Choose «Driver» and «Vehicle». For round trips you can assign a different one for the return.'],
+  ['Si aparece «Choque», ese conductor o vehículo ya tiene otro servicio a esa hora. Si el aviso es de plazas, el vehículo es pequeño para el grupo.','A «Clash» warning means that driver or vehicle already has another service at that time. A seats warning means the vehicle is too small for the group.'],
+  ['Usa «Nota interna» para lo que solo debe ver el equipo (el cliente no la ve).','Use «Internal note» for things only the team should see (the customer does not see it).'],
+  ['Pulsa «Guardar cambios». El cliente ve el cambio al instante en «Mis viajes».','Tap «Save changes». The customer sees the change instantly in «My trips».']]],
+ ['Avisar al cliente','Notify the customer',[
+  ['Marca «Avisar al cliente por correo al guardar» antes de guardar y le llegará un correo en su idioma con el cambio.','Tick «Email the customer when saving» before saving and they get an email in their language.'],
+  ['O pulsa «WhatsApp al cliente»: se abre WhatsApp con el mensaje ya escrito en su idioma; solo tienes que enviarlo.','Or tap «WhatsApp the customer»: WhatsApp opens with the message already written in their language; just send it.']]],
+ ['Cobros','Payments',[
+  ['La etiqueta «Cobrar US$…» indica lo que falta por cobrar en cada reserva.','The «Collect US$…» tag shows what is still to be collected on each booking.'],
+  ['Cuando el conductor entregue el efectivo o llegue la transferencia, abre la reserva y marca «Cobrado».','When the driver hands in the cash or the transfer arrives, open the booking and tick «Paid».']]],
+ ['Buscar reservas','Find bookings',[
+  ['En «Reservas» filtra por estado o escribe en «Buscar» un código, nombre de cliente, vuelo o zona.','In «Bookings» filter by status or type a code, customer name, flight or area in «Search».']]],
+ ['Flota y equipo','Fleet and team',[
+  ['En «Flota y equipo» añade o quita conductores (nombre, teléfono, idiomas) y vehículos (tipo, modelo y color, placa).','In «Fleet & team» add or remove drivers (name, phone, languages) and vehicles (type, model and colour, plate).'],
+  ['Solo aparecen para asignar los conductores y vehículos que estén aquí.','Only drivers and vehicles listed here can be assigned.']]],
+ ['Tarifas y avisos','Rates and notices',[
+  ['«Tipo de cambio»: cuántos RD$ vale un dólar; se usa para mostrar precios en pesos.','«Exchange rate»: how many RD$ a dollar is worth; used to show prices in pesos.'],
+  ['«Ajuste general de tarifas»: sube un porcentaje en temporada alta o bájalo en temporada baja. Solo afecta a reservas nuevas.','«General rate adjustment»: raise it by a percentage in high season or lower it in low season. Only affects new bookings.'],
+  ['«Códigos promocionales»: crea un código con su descuento y compártelo; quítalo cuando termine la promoción.','«Promo codes»: create a code with its discount and share it; remove it when the promotion ends.'],
+  ['«Aviso para clientes»: un mensaje que aparece arriba en la web (por ejemplo, temporada de ballenas). Déjalo vacío para ocultarlo.','«Notice for customers»: a message shown at the top of the site (for example, whale season). Leave it empty to hide it.']]]];
+const guideHtml=g=>g.map((x,i)=>`<details class="guide"${i?'':' open'}><summary>${esc(L(x[0],x[1]))}</summary><ol>${x[2].map(st=>`<li>${esc(L(st[0],st[1]))}</li>`).join('')}</ol></details>`).join('');
+function guia(){return`<div class="guidewrap"><p class="lede" style="margin-bottom:12px">${L('Cómo usar el panel paso a paso. Comparte esta pestaña con cada persona nueva del equipo.','How to use the panel step by step. Share this tab with each new team member.')}</p>${guideHtml(GUIDE_S)}</div>`}
 function renderHelp(){
-  $('#help').innerHTML=`<div><h2>${L('Preguntas frecuentes','Frequently asked questions')}</h2>${FAQ.map((f,i)=>`<details${i?'':' open'}><summary>${esc(L(f[0],f[2]))}</summary><p>${esc(L(f[1],f[3]))}</p></details>`).join('')}</div>
+  $('#help').innerHTML=`<div><h2>${L('Cómo usar la app','How to use the app')}</h2>${guideHtml(GUIDE_C)}<h2 style="margin-top:28px">${L('Preguntas frecuentes','Frequently asked questions')}</h2>${FAQ.map((f,i)=>`<details${i?'':' open'}><summary>${esc(L(f[0],f[2]))}</summary><p>${esc(L(f[1],f[3]))}</p></details>`).join('')}</div>
   <div><div class="box"><h3>${L('Atención 24 horas','24/7 support')}</h3><p class="hint" style="margin-top:4px">${L('WhatsApp y llamadas','WhatsApp and calls')}</p><p class="big">+1 (809) 555-0142</p><p class="hint">reservas@rutaquisqueya.example</p><p class="hint" style="margin-top:8px">${L('Respondemos en menos de 10 minutos. Español, inglés, francés e italiano.','We reply within 10 minutes. Spanish, English, French and Italian.')}</p></div>
   <div class="box"><h3>${L('Emergencias','Emergencies')}</h3><p class="big" style="color:var(--red)">911</p><p class="hint">${L('Sistema Nacional de Emergencias, disponible en todo el país. La Policía de Turismo (POLITUR) tiene puestos en aeropuertos y zonas turísticas.','National emergency number, nationwide. The Tourist Police (POLITUR) has posts at airports and tourist areas.')}</p></div>
   <div class="box"><h3>${L('Consejos para tu viaje','Travel tips')}</h3><ul class="tips">${[[ 'Bebe solo agua embotellada; nuestros vehículos llevan agua fría.','Drink bottled water only; our vehicles carry cold water.'],['El peso dominicano (RD$) es la moneda local; los dólares se aceptan en zonas turísticas.','The Dominican peso (RD$) is the local currency; dollars are accepted in tourist areas.'],['Usa protector solar biodegradable en Saona y Bayahíbe.','Use reef-safe sunscreen in Saona and Bayahíbe.'],['Ten a mano tu código de reserva: el conductor lo verifica antes de salir.','Keep your booking code handy: the driver checks it before leaving.'],['La temporada de ballenas en Samaná va del 15 de enero al 31 de marzo.','Whale season in Samaná runs from January 15 to March 31.']].map(x=>`<li>${L(x[0],x[1])}</li>`).join('')}</ul></div></div>`;
@@ -912,7 +993,7 @@ function renderPanel(){
   if(!st.staff){$('#pbody').innerHTML=`<div class="empty"><h3>${L('Área reservada al personal','Staff only')}</h3><p>${L('Solo los editores de esta página pueden ver el panel.','Only editors of this page can see the panel.')}</p></div>`;$('#kpis').innerHTML='';return}
   kpis();[...$('#ptabs').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.pt===ptab));
   const ae=document.activeElement,keep=ae&&ae.id==='pfQ'?ae.selectionStart:null;
-  $('#pbody').innerHTML=ptab==='agenda'?agenda():ptab==='reservas'?reservas():ptab==='equipo'?equipo():ajustes();
+  $('#pbody').innerHTML=ptab==='agenda'?agenda():ptab==='reservas'?reservas():ptab==='equipo'?equipo():ptab==='guia'?guia():ajustes();
   if(keep!==null){const i=$('#pfQ');i.focus();i.setSelectionRange(keep,keep)}
 }
 $('#ptabs').addEventListener('click',e=>{const b=e.target.closest('[data-pt]');if(b){ptab=b.dataset.pt;renderPanel()}});
@@ -964,7 +1045,7 @@ let view='reservar';
 const VMAP={reservar:'reservar',excursiones:'excursiones','mis-viajes':'viajes',ayuda:'ayuda',panel:'panel'};
 function route2(){let v=VMAP[location.hash.slice(1)]||'reservar';if(v==='panel'&&!st.staff&&st.mode!=='init')v='reservar';
   if(v==='viajes'&&view!=='viajes')markSeen();
-  view=v;
+  view=v;document.body.classList.toggle('staffv',v==='panel');
   document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);
   document.querySelectorAll('[data-v]').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   document.body.classList.toggle('bkv',v==='reservar'&&step<4);
@@ -990,7 +1071,7 @@ applyStatic();route2();changed();init();
 /* App instalable: registra el service worker y avisa cuando hay una versión nueva publicada.
    BUILD lo escribe el script de publicación; version.json tiene el de la última versión subida. */
 (()=>{
-  const BUILD='20261204023845';
+  const BUILD='20261204025621';
   if(!('serviceWorker' in navigator)||!/^(https:|http:\/\/localhost)/.test(location.href))return;
   let reg=null,shown=false,reloading=false;
   const en=()=>document.documentElement.lang==='en';
