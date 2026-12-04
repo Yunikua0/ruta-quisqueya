@@ -3,7 +3,7 @@
      Solo si no hay conexión se muestra la última copia guardada.
    - Fuentes, iconos y librerías se sirven de la copia guardada y se refrescan en segundo plano.
    Cambia VERSION en cada publicación que toque este archivo. */
-const VERSION = 'rq-2026-12-04';
+const VERSION = 'rq-2026-12-04b';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
