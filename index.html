@@ -11,7 +11,7 @@
 <title>Ruta Quisqueya</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday: booking counter for tourists, and a working desk for staff
    IDEA a Dominican tour-operator counter: the island map with your route drawn on it, in flag blue and red
@@ -19,7 +19,7 @@
    COLOUR white ground, flag navy #002d62 bands, Caribbean turquoise support, flag red accent, sand land
    TYPE Archivo wide (road-sign lettering) + Figtree
    LAYOUT laptop: title + form left, map + quote right; phone: title, map, form, sticky total bar, bottom tabs */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#081222);--ink:light-dark(#0b1a30,#e8eef7);--mut:light-dark(#4f5e76,#9db0ca);--line:light-dark(#d9e0ea,#22334f);--pan:light-dark(#f3f6fa,#0f1c31);--blue:light-dark(#0b3d91,#8db2ff);--navy:#002d62;--red:light-dark(#c8102e,#ff7381);--sea:light-dark(#08848b,#45d3d0);--seaw:light-dark(#e2f4f4,#0b2138);--land:light-dark(#f0e6cc,#1b2b45);--landl:light-dark(#c4b083,#3a5279);--ok:light-dark(#17774c,#52d695);--warn:light-dark(#9a5700,#ffb84d);--fd:'Archivo',system-ui,sans-serif;--ft:'Figtree',system-ui,sans-serif}
+:root{color-scheme:dark;--bg:light-dark(#f7f7f6,#0a0a0b);--ink:light-dark(#111113,#f1f1ee);--mut:light-dark(#5d5d63,#97979d);--line:light-dark(#dcdcd8,#232327);--pan:light-dark(#eeeeec,#131315);--blue:light-dark(#0b3d91,#9db8ff);--navy:#0a0a0b;--red:light-dark(#c8102e,#ff5a6a);--sea:light-dark(#08848b,#45d3d0);--seaw:light-dark(#ececea,#101012);--land:light-dark(#d6d5cf,#2b2b30);--landl:light-dark(#b3b1a9,#5c5c63);--ok:light-dark(#17774c,#52d695);--warn:light-dark(#9a5700,#ffb84d);--fd:'Archivo',system-ui,sans-serif;--ft:'Figtree',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -36,20 +36,20 @@ a{color:var(--blue)}
 button,input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;background:var(--navy);color:#fff;padding-block:10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;background:var(--navy);color:#fff;border-bottom:1px solid rgba(255,255,255,.08);padding-block:10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .top .wrap{display:flex;align-items:center;gap:14px}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--fd);font-stretch:118%;font-weight:800;font-size:19px;letter-spacing:-.01em;white-space:nowrap}
-.brand small{display:block;font-family:var(--ft);font-stretch:100%;font-weight:500;font-size:13px;opacity:.75;letter-spacing:0}
+.brand small{display:none;font-family:var(--ft);font-stretch:100%;font-weight:500;font-size:13px;opacity:.75;letter-spacing:0}
 .nav{display:flex;gap:4px;margin-left:auto}
 .nav a{color:#fff;text-decoration:none;padding:9px 12px;border-radius:8px;font-weight:600;white-space:nowrap;opacity:.82;position:relative}
-.nav a:hover{background:rgba(255,255,255,.1);opacity:1}
-.nav a[aria-current=page]{opacity:1;background:rgba(255,255,255,.14);box-shadow:inset 0 -3px 0 #e8273f}
+.nav a:hover{opacity:1}
+.nav a[aria-current=page]{opacity:1;box-shadow:inset 0 -2px 0 #fff}
 .dot{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:#e8273f;color:#fff;font-size:12px;font-weight:700;padding:0 5px;margin-left:5px;line-height:1;vertical-align:1px}
 .tools{display:flex;gap:6px}
-.cur{border:1px solid rgba(255,255,255,.35);background:none;color:#fff;border-radius:8px;padding:7px 10px;font-weight:700;cursor:pointer;white-space:nowrap}
+.cur{border:1px solid rgba(255,255,255,.18);background:none;color:#fff;border-radius:8px;padding:7px 10px;font:500 13px var(--mono);cursor:pointer;white-space:nowrap}
 .cur:hover{background:rgba(255,255,255,.1)}
-.strip{background:var(--sea);color:#fff;font-weight:600;padding-block:8px;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.strip.demo{background:light-dark(#fff3d6,#2b2210);color:var(--ink);font-weight:500;font-size:15px}
+.strip{background:var(--bg);color:var(--ink);font-size:14px;border-bottom:1px solid var(--line);padding-block:8px;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.strip.demo{color:var(--mut)}
 .strip .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--pan);gap:2px;flex-wrap:wrap}
 .seg button{border:0;background:none;padding:8px 12px;border-radius:8px;font-weight:600;cursor:pointer;color:var(--mut);white-space:nowrap}
@@ -111,11 +111,27 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn:hover{filter:brightness(1.08)}
 .btn:disabled{opacity:.5;cursor:wait}
 .btn.sec{background:var(--pan);color:var(--ink);border:1px solid var(--line)}
-.btn.blue{background:var(--navy)}
+.btn.blue{background:var(--ink);color:var(--bg)}
 .btn.wa{background:#128c4a}
 .btn.sm{padding:7px 12px;min-height:36px;font-size:14px}
 .err{color:var(--red);font-weight:600;font-size:15px;margin-top:10px}
-.side{position:sticky;top:84px;display:grid;gap:14px}
+/* escenario: la isla con la ruta flota sobre el nombre del destino, con una sola luz desde arriba */
+.stage{position:relative;height:clamp(320px,56vh,560px);overflow:hidden;color:#f1f1ee;background:radial-gradient(ellipse 55% 60% at 50% -8%,rgba(255,255,255,.13),rgba(255,255,255,0) 70%),#08080a;--land:#2c2c31;--landl:#6a6a72;--seaw:#08080a}
+.stage .word{position:absolute;left:0;right:0;top:36%;transform:translateY(-50%);margin:0;text-align:center;white-space:nowrap;font-family:var(--fd);font-weight:900;font-stretch:125%;line-height:.8;letter-spacing:-.045em;text-transform:uppercase;color:#f1f1ee;font-size:18vw;user-select:none}
+.stage .obj{position:absolute;inset:38% 22% 13%;z-index:1;animation:float 5s ease-in-out infinite}
+.stage .fig{position:absolute;inset:0;min-height:0}
+.stage .fig path[fill="var(--land)"]{fill:url(#lit);stroke:rgba(255,255,255,.28)}
+.stage .shade{position:absolute;left:50%;bottom:8%;width:52%;height:26px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.9),rgba(0,0,0,0));animation:shade 5s ease-in-out infinite}
+.stage .c{position:absolute;z-index:2;font:400 12px/1.45 var(--mono);color:#8e8e94;max-width:44%}
+.stage .c b{display:block;font:500 14px/1.3 var(--mono);color:#f1f1ee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage .tl{top:18px;left:max(5vw,16px)}.stage .tr{top:18px;right:max(5vw,16px);text-align:right}.stage .bl{bottom:18px;left:max(5vw,16px)}.stage .br{bottom:18px;right:max(5vw,16px);text-align:right}
+@media(max-width:600px){.stage .word{top:33%}.stage .obj{inset:44% 8% 13%}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes shade{50%{transform:translateX(-50%) scale(.84);opacity:.65}}
+@media(prefers-reduced-motion:reduce){.stage .obj,.stage .shade{animation:none}}
+.bk1{max-width:760px;margin:0 auto}
+.bk1 h1{font-size:clamp(24px,3vw,32px)}
+.glass{background:color-mix(in srgb,var(--bg) 64%,transparent);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);border:1px solid color-mix(in srgb,var(--ink) 11%,transparent)}
 .mapc{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--seaw)}
 .fig{position:relative;min-height:330px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -125,13 +141,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 .rstat div:first-child{border-left:0}
 .rstat small{display:block;color:var(--mut);font-size:13px}
 .rstat b{font-family:var(--fd);font-stretch:110%;font-size:20px;white-space:nowrap}
-.qc{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--pan)}
+.qc{border-top:1px solid var(--line);padding:18px 0 0;margin-top:28px}
 .qc h3{font-size:16px;margin-bottom:8px}
 .ql{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:15px;border-bottom:1px dashed var(--line)}
 .ql span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 .qt{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;gap:10px}
 .qt b{font-family:var(--fd);font-stretch:112%;font-size:34px;letter-spacing:-.02em;white-space:nowrap}
-.qbar{display:none}
+.qbar{display:flex;position:fixed;z-index:22;left:50%;transform:translateX(-50%);bottom:16px;width:min(760px,calc(100% - 32px));border-radius:16px;padding:10px 10px 10px 18px;justify-content:space-between;align-items:center;gap:12px}.qbar b{font-family:var(--fd);font-stretch:112%;font-size:24px;white-space:nowrap}.qbar small{display:block;color:var(--mut);font:400 12px var(--mono)}body.bkv{padding-bottom:110px}
 .done{border:2px solid var(--ok);border-radius:16px;padding:22px;background:color-mix(in srgb,var(--ok) 7%,var(--bg))}
 .code{font-family:var(--fd);font-stretch:120%;font-weight:800;font-size:clamp(30px,5vw,44px);letter-spacing:.02em;color:var(--blue)}
 .kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;font-size:15px;margin-top:12px}
@@ -149,8 +165,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .xc .ft{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;gap:10px}
 .xc .ft b{font-size:20px;font-family:var(--fd);white-space:nowrap}
 .trips{display:grid;gap:14px}
-.trip{border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px}
-.trip.fresh{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}
+.trip{border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px}
+.trip.fresh{border-top:2px solid var(--red)}
 .trip .rt{font-family:var(--fd);font-stretch:110%;font-weight:700;font-size:20px;line-height:1.2}
 .trip .sub{color:var(--mut);font-size:15px}
 .trip .amt{text-align:right}
@@ -181,9 +197,8 @@ details p{margin-top:8px;color:var(--mut)}
 .tips li{margin:4px 0}
 .ptabs{margin:4px 0 20px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-bottom:22px}
-.kpi{border-left:4px solid var(--blue);padding:4px 0 4px 14px}
-.kpi:nth-child(2){border-color:var(--warn)}.kpi:nth-child(3){border-color:var(--red)}.kpi:nth-child(4){border-color:var(--ok)}
-.kpi small{color:var(--mut);font-size:14px;display:block}
+.kpi{border-top:1px solid var(--line);padding:10px 0 0}
+.kpi small{color:var(--mut);font:400 12px var(--mono);display:block}
 .kpi b{font-family:var(--fd);font-stretch:112%;font-size:clamp(26px,3vw,34px);white-space:nowrap}
 .remind{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:20px}
 .day{margin-bottom:20px}
@@ -220,8 +235,8 @@ dialog::backdrop{background:rgba(3,12,28,.55)}
 .tabbar{display:none}
 .load{color:var(--mut);padding:20px 0}
 @media(max-width:1000px){.nav a{padding:8px 9px}}
-@media(max-width:900px){.bk{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}.bk-form{display:contents}.bk-title{order:-2}.help{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.fig{min-height:260px}.qc{display:none}.qbar{display:flex;position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:22;background:var(--bg);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-left,0px));justify-content:space-between;align-items:center;gap:12px}.qbar b{font-family:var(--fd);font-size:24px;white-space:nowrap}.qbar small{display:block;color:var(--mut);font-size:13px}body.bkv{padding-bottom:140px}}
-@media(max-width:900px){.nav{display:none}.tools{margin-left:auto}.tabbar{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:24;background:var(--navy);padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px))}.tabbar a{color:#fff;opacity:.75;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:600;padding:4px 0;min-height:48px;position:relative}.tabbar a[aria-current=page]{opacity:1}.tabbar a[aria-current=page] svg{color:#ff5a6e}.tabbar svg{width:22px;height:22px}.tabbar .dot{position:absolute;top:0;left:calc(50% + 6px);margin:0}body{padding-bottom:76px}}
+@media(max-width:900px){.bk{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}.bk-form{display:contents}.bk-title{order:-2}.help{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.stage{height:clamp(280px,46vh,420px)}.qbar{left:0;transform:none;width:auto;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));border-radius:16px 16px 0 0;border-bottom:0;padding:10px max(12px,env(safe-area-inset-left,0px)) 6px max(16px,env(safe-area-inset-left,0px))}body.bkv{padding-bottom:150px}}
+@media(max-width:900px){.nav{display:none}.tools{margin-left:auto}.tabbar{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:24;background:color-mix(in srgb,var(--bg) 64%,transparent);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);border-top:1px solid color-mix(in srgb,var(--ink) 11%,transparent);padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px))}.tabbar a{color:var(--ink);opacity:.6;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:600;padding:4px 0;min-height:48px;position:relative}.tabbar a[aria-current=page]{opacity:1}.tabbar a[aria-current=page] svg{color:var(--red)}.tabbar svg{width:22px;height:22px}.tabbar .dot{position:absolute;top:0;left:calc(50% + 6px);margin:0}body{padding-bottom:76px}}
 @media(max-width:600px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.grid3{grid-template-columns:minmax(0,1fr)}.ctrs{grid-template-columns:minmax(0,1fr)}.vehs{grid-template-columns:repeat(2,minmax(0,1fr))}.trip{grid-template-columns:minmax(0,1fr)}.trip .amt{text-align:left}.prog div{font-size:12px}table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-size:13px}.ag{grid-template-columns:auto minmax(0,1fr)}.ag>:last-child{grid-column:2}.brand small{display:none}.brand{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.tok{display:none}}
 </style>
@@ -246,25 +261,26 @@ dialog::backdrop{background:rgba(3,12,28,.55)}
 
 <main>
 <section class="view" id="v-reservar">
-  <div class="band"><div class="wrap bk">
-    <div class="bk-form">
-      <div class="bk-title">
-        <h1 data-i="h1">Tu transporte en República Dominicana, reservado en dos minutos</h1>
-        <p class="lede" data-i="lede">Traslados de aeropuerto, excursiones y chófer privado. Precio cerrado con peajes incluidos, conductores con licencia de turismo y seguimiento de tu vuelo.</p>
-      </div>
-      <div id="bk"></div>
-    </div>
-    <aside class="side">
-      <div class="mapc"><div class="fig" id="map" role="img" aria-label="Mapa"></div>
-        <div class="rstat"><div><small data-i="sRuta">Ruta</small><b id="rsR">—</b></div><div><small data-i="sDist">Distancia</small><b id="rsK">—</b></div><div><small data-i="sTiempo">Tiempo aprox.</small><b id="rsT">—</b></div></div></div>
-      <div class="qc" id="qc"></div>
-    </aside>
+  <div class="stage" id="stage">
+    <div class="word" id="stWord" aria-hidden="true"></div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="obj"><div class="fig" id="map" role="img" aria-label="Mapa"></div></div>
+    <div class="c tl"><span data-i="sRuta">Ruta</span><b id="rsR">—</b></div>
+    <div class="c tr"><span data-i="sDist">Distancia</span><b id="rsK">—</b></div>
+    <div class="c bl"><span data-i="sTiempo">Tiempo aprox.</span><b id="rsT">—</b></div>
+    <div class="c br"><span data-i="sPax">Pasajeros</span><b id="rsP">—</b></div>
+  </div>
+  <div class="band"><div class="wrap bk1">
+    <h1 data-i="h1">Reserva tu transporte en República Dominicana</h1>
+    <p class="lede" data-i="lede">Traslados de aeropuerto, excursiones y chófer privado. Precio cerrado con peajes incluidos, conductores con licencia de turismo y seguimiento de tu vuelo.</p>
+    <div id="bk"></div>
+    <div class="qc" id="qc"></div>
   </div></div>
-  <div class="qbar" id="qbar"><div><small id="qbS">Total</small><b id="qbT">—</b></div><button class="btn" id="qbB">Continuar</button></div>
+  <div class="qbar glass" id="qbar"><div><small id="qbS">Total</small><b id="qbT">—</b></div><button class="btn" id="qbB">Continuar</button></div>
 </section>
 
 <section class="view" id="v-excursiones" hidden><div class="band"><div class="wrap">
-  <div class="head"><div><h2 data-i="excH">Excursiones con recogida en tu hotel</h2><p class="lede" data-i="excL">Transporte ida y vuelta incluido desde las zonas hoteleras. Precios por persona; menores de 2 años gratis.</p></div><span class="tag sea" id="whale"></span></div>
+  <div class="head"><div><h2 data-i="excH">Excursiones con recogida en tu hotel</h2><p class="lede" data-i="excL">Transporte ida y vuelta incluido desde las zonas hoteleras. Precios por persona; menores de 2 años gratis.</p></div><span class="hint" id="whale"></span></div>
   <div class="cards" id="xcards"></div>
 </div></div></section>
 
@@ -308,7 +324,7 @@ let lang=browserLang();try{lang=localStorage.getItem('rq-lang')||lang}catch(e){}
 const L=(es,en)=>lang==='en'?en:es;
 const I18N={tagline:['Transporte turístico · República Dominicana','Tourist transport · Dominican Republic'],nReservar:['Reservar','Book'],nExc:['Excursiones','Excursions'],nExcS:['Excursiones','Tours'],nViajes:['Mis viajes','My trips'],nAyuda:['Ayuda','Help'],nPanel:['Panel del personal','Staff panel'],nPanelS:['Panel','Staff'],
  demoTxt:['Modo demostración: los datos se guardan solo en este navegador.','Demo mode: data is saved only in this browser.'],asClient:['Ver como cliente','View as customer'],asStaff:['Ver como personal','View as staff'],
- h1:['Tu transporte en República Dominicana, reservado en dos minutos','Your ride in the Dominican Republic, booked in two minutes'],lede:['Traslados de aeropuerto, excursiones y chófer privado. Precio cerrado con peajes incluidos, conductores con licencia de turismo y seguimiento de tu vuelo.','Airport transfers, excursions and private drivers. Fixed prices with tolls included, licensed tourism drivers and live flight tracking.'],
+ h1:['Reserva tu transporte en República Dominicana','Book your ride in the Dominican Republic'],sPax:['Pasajeros','Passengers'],lede:['Traslados de aeropuerto, excursiones y chófer privado. Precio cerrado con peajes incluidos, conductores con licencia de turismo y seguimiento de tu vuelo.','Airport transfers, excursions and private drivers. Fixed prices with tolls included, licensed tourism drivers and live flight tracking.'],
  sRuta:['Ruta','Route'],sDist:['Distancia','Distance'],sTiempo:['Tiempo aprox.','Approx. time'],
  excH:['Excursiones con recogida en tu hotel','Excursions with hotel pickup'],excL:['Transporte ida y vuelta incluido desde las zonas hoteleras. Precios por persona; menores de 2 años gratis.','Round-trip transport from the hotel zones included. Prices per person; under-2s go free.'],
  tripsH:['Mis viajes','My trips'],tripsL:['Estado en tiempo real, datos de tu conductor y tu comprobante para mostrar al subir. También te avisamos por correo o WhatsApp.','Live status, your driver’s details and the voucher to show when you board. We also keep you posted by email or WhatsApp.'],newBk:['Nueva reserva','New booking'],
@@ -493,29 +509,24 @@ function proj(W,H,p){const lo0=-71.95,lo1=-68.1,la0=17.55,la1=19.98,k=Math.cos(1
 const pth=(P,pts,z)=>pts.map((q,i)=>(i?'L':'M')+P(q[0],q[1]).map(v=>v.toFixed(1)).join(' ')).join('')+(z?'Z':'');
 const landSvg=P=>`<path d="${pth(P,COAST.concat(BORDER.slice(1)),1)}" fill="var(--land)" stroke="var(--landl)" stroke-width="1.2"/><path d="${pth(P,SAONA,1)}" fill="var(--land)" stroke="var(--landl)"/><path d="${pth(P,BORDER)}" fill="none" stroke="var(--landl)" stroke-width="1.4" stroke-dasharray="4 4"/>`;
 const mapEl=$('#map');
+/* nombre corto del destino para el titular gigante del escenario */
+const WORD={saona:'Saona',ballenas:'Samaná',colonial:'Santo Domingo',hoyoazul:'Hoyo Azul',buggies:'Macao',haitises:'Los Haitises',charcos:'Damajagua',jarabacoa:'Jarabacoa'};
+const wordOf=p=>!p?'':EXC.find(e=>e.id===p.id)?WORD[p.id]||nm(p):(p.short||nm(p));
+function fitWord(){const el=$('#stWord'),st=$('#stage');if(!el||!st)return;const sp=el.firstChild;if(!sp)return;el.style.fontSize='100px';const w=sp.offsetWidth||1;el.style.fontSize=Math.min(100*st.clientWidth*.94/w,st.clientHeight*.5)+'px'}
 function drawMap(){
   const W=mapEl.clientWidth,H=mapEl.clientHeight;if(!W||!H)return;
-  const P=proj(W,H,W<520?14:26);const[a,b]=route();
-  let s=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">`;
-  for(let i=1;i<6;i++){const y=H*i/6;s+=`<path d="M0 ${y}q${W/8} -6 ${W/4} 0t${W/4} 0t${W/4} 0t${W/4} 0" fill="none" stroke="var(--sea)" stroke-opacity=".12"/>`}
-  s+=landSvg(P);
-  const[hx,hy]=P(-71.92,19.2);s+=`<text x="${hx}" y="${hy}" font-size="13" fill="var(--mut)" font-weight="600">${L('Haití','Haiti')}</text>`;
-  const[mx,my]=P(-70.0,17.95);s+=`<text x="${mx}" y="${my}" font-size="13" fill="var(--sea)" font-style="italic">${L('Mar Caribe','Caribbean Sea')}</text>`;
-  const[ax,ay]=P(-70.6,20.0);s+=`<text x="${ax}" y="${ay+10}" font-size="13" fill="var(--sea)" font-style="italic">${L('Océano Atlántico','Atlantic Ocean')}</text>`;
-  ZON.forEach(z=>{const[x,y]=P(z.lon,z.lat);s+=`<circle cx="${x}" cy="${y}" r="2.6" fill="var(--landl)"/>`});
-  AIR.forEach(z=>{const[x,y]=P(z.lon,z.lat);s+=`<g><rect x="${x-4}" y="${y-4}" width="8" height="8" rx="1.5" fill="var(--navy)" stroke="var(--seaw)"/>${W>=440?`<text x="${x+7}" y="${y+14}" font-size="13" font-weight="700" fill="var(--blue)">${z.id}</text>`:''}</g>`});
-  const lab=(x,y,t,c)=>{const anc=x>W*.72?'end':x<W*.28?'start':'middle';return`<text x="${x}" y="${y-12}" font-size="14" font-weight="700" fill="${c}" text-anchor="${anc}">${esc(t)}</text>`};
+  const P=proj(W,H,W<520?10:18);const[a,b]=route();
+  const wd=wordOf(b||a),el=$('#stWord');if(el&&el.dataset.w!==wd){el.dataset.w=wd;el.innerHTML=`<span>${esc(wd)}</span>`}fitWord();
+  /* la isla es el objeto: sin olas, rótulos ni marcadores; solo la ruta y sus dos extremos */
+  let s=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55555d"/><stop offset=".55" stop-color="#2a2a2f"/><stop offset="1" stop-color="#18181b"/></linearGradient></defs>`+landSvg(P);
   if(a&&b&&a!==b){
     const[x1,y1]=P(a.lon,a.lat),[x2,y2]=P(b.lon,b.lat);const dx=x2-x1,dy=y2-y1,Ln=Math.hypot(dx,dy)||1,o=Math.min(60,Ln*.3);const cx=(x1+x2)/2-dy/Ln*o,cy=(y1+y2)/2-dx/Ln*o;
-    const d=`M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}`;
-    s+=`<path d="${d}" fill="none" stroke="var(--red)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 8"/><path d="${d}" fill="none" stroke="var(--red)" stroke-opacity=".18" stroke-width="10" stroke-linecap="round"/>`;
-    s+=`<circle class="tok" r="6" fill="var(--navy)" stroke="#fff" stroke-width="2"><animateMotion dur="3.2s" repeatCount="indefinite" path="${d}"/></circle>`;
-    s+=`<circle cx="${x1}" cy="${y1}" r="7" fill="var(--bg)" stroke="var(--navy)" stroke-width="3"/><circle cx="${x2}" cy="${y2}" r="8" fill="var(--red)" stroke="#fff" stroke-width="2.5"/>`;
-    const up=y1<y2;s+=lab(x1,up?y1:y1+34,shortOf(a),'var(--ink)')+lab(x2,up?y2+36:y2,shortOf(b),'var(--red)');
-  }else if(a){const[x,y]=P(a.lon,a.lat);s+=`<circle cx="${x}" cy="${y}" r="${Math.max(24,W*.07)}" fill="var(--red)" fill-opacity=".12" stroke="var(--red)" stroke-dasharray="4 4"/><circle cx="${x}" cy="${y}" r="8" fill="var(--red)" stroke="#fff" stroke-width="2.5"/>`+lab(x,y,shortOf(a),'var(--red)')}
+    s+=`<path d="M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/>`;
+    s+=`<circle cx="${x1}" cy="${y1}" r="5" fill="#f1f1ee"/><circle cx="${x2}" cy="${y2}" r="6.5" fill="var(--red)" stroke="#f1f1ee" stroke-width="2"/>`;
+  }else if(a){const[x,y]=P(a.lon,a.lat);s+=`<circle cx="${x}" cy="${y}" r="${Math.max(22,W*.06)}" fill="none" stroke="var(--red)" stroke-width="2"/><circle cx="${x}" cy="${y}" r="6.5" fill="var(--red)" stroke="#f1f1ee" stroke-width="2"/>`}
   mapEl.innerHTML=s+'</svg>';
 }
-const mapRO=new ResizeObserver(drawMap);mapRO.observe(mapEl);
+const mapRO=new ResizeObserver(drawMap);mapRO.observe(mapEl);if(document.fonts)document.fonts.ready.then(fitWord);
 
 /* ---------- reserva ---------- */
 const S={svc:'aero',dir:'llegada',airport:'PUJ',zone:'bavaro',from:'sd',to:'bavaro',round:false,exc:'saona',pick:'bavaro',hzone:'sd',hours:4,date:addD(3),time:'14:30',retDate:addD(10),retTime:'16:00',adults:2,kids:0,infants:0,veh:'sedan',seat:0,bags:0,stop:false,cooler:false,sign:true,wheel:false,name:'',email:'',phone:'',cc:'+1',hotel:'',flight:'',notes:'',pay:'conductor',promo:'',terms:false,optin:true};
@@ -607,7 +618,7 @@ function refresh(){
   $('#rsK').textContent=b?q.km+' km':L('Libre','Flexible');
   $('#rsT').textContent=dur(q.mins);
   $('#qc').innerHTML=`<h3>${esc(tr(SVC,S.svc))} · ${pax()} ${L(pax()>1?'pasajeros':'pasajero',pax()>1?'passengers':'passenger')}</h3>${q.L.map(l=>`<div class="ql"><span>${esc(l[0])}</span><span>${money(l[1])}</span></div>`).join('')}<div class="qt"><span>${L('Total, peajes incluidos','Total, tolls included')}</span><b>${money(q.total)}</b></div><p class="hint" style="margin-top:6px">${cur==='DOP'?L(`Cambio usado: US$1 = RD$${st.pub.rate}`,`Rate used: US$1 = RD$${st.pub.rate}`):L(`≈ RD$${Math.round(q.total*st.pub.rate).toLocaleString('es-DO')} al cambio de ${st.pub.rate}`,`≈ RD$${Math.round(q.total*st.pub.rate).toLocaleString('en-US')} at ${st.pub.rate} per US$`)}</p>`;
-  $('#qbT').textContent=money(q.total);$('#qbS').textContent=`${tr(SVC,S.svc)} · ${pax()} pax`;$('#qbB').textContent=step<3?L('Continuar','Continue'):L('Confirmar','Confirm');
+  $('#qbT').textContent=money(q.total);$('#qbS').textContent=L('Total con peajes','Total with tolls');$('#rsP').textContent=`${pax()}`;$('#qbB').textContent=step<3?L('Continuar','Continue'):L('Confirmar','Confirm');
   const ph=$('#pickHint');if(ph){if(S.dir==='salida'||S.dir==='idavuelta'){const l=legs(formTrip(q.mins)).find(x=>x.flight);const fd=S.dir==='salida'?S.date:S.retDate;ph.textContent=l&&l.time&&fd?L(`Te recogemos en tu hotel a las ${l.time}${l.date!==fd?` del ${fdate(l.date)}, el día anterior al vuelo`:''} (3 h antes del vuelo + ${dur(q.mins)} de trayecto).`,`We pick you up at your hotel at ${l.time}${l.date!==fd?` on ${fdate(l.date)}, the day before your flight`:''} (3 h before the flight + ${dur(q.mins)} drive).`):''}else ph.textContent=L('Seguimos tu vuelo: si se retrasa, tu conductor te espera sin costo.','We track your flight: if it is delayed, your driver waits at no extra cost.')}
   const eh=$('#excHint');if(eh){const e=EXC.find(x=>x.id===S.exc);const ok=inSeason(e,S.date);eh.className='hint blk'+(ok?'':' w');eh.textContent=ok?L(e.txt,e.txtEn):L('Fuera de temporada: las ballenas se ven del 15 de enero al 31 de marzo. Elige otra fecha.','Out of season: whales are seen from January 15 to March 31. Please pick another date.')}
   const pr=$('#promoHint');if(pr){pr.textContent=S.promo.trim()?(q.promoOk?L(`Código aplicado: ${q.promoCode}.`,`Code applied: ${q.promoCode}.`):L('Ese código no es válido.','That code is not valid.')):'';pr.className='hint'+(S.promo.trim()&&!q.promoOk?' w':'')}
