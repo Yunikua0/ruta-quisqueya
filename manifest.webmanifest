@@ -1,0 +1,23 @@
+{
+  "name": "Ruta Quisqueya",
+  "short_name": "Ruta Quisqueya",
+  "description": "Reserva traslados de aeropuerto, excursiones y chófer privado en República Dominicana.",
+  "lang": "es",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0a0b",
+  "theme_color": "#0a0a0b",
+  "categories": ["travel"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Mis viajes", "url": "./#mis-viajes", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Excursiones", "url": "./#excursiones", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
