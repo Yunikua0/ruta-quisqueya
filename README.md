@@ -36,4 +36,15 @@ GitHub Pages en un repositorio privado necesita un plan de pago (Pro, Team o Ent
 
 En GitHub Pages la web corre en **modo demostración**: cada visitante ve datos de ejemplo guardados solo en su navegador, puede cambiar entre vista de cliente y de personal, y no se envían correos. Para reservas reales compartidas entre clientes y personal, usa la versión publicada en claude.ai o conecta la página a un servidor propio.
 
+## Instalar en el móvil
+
+La web de GitHub Pages se instala como una app: icono propio, pantalla completa y funciona sin conexión con la última versión que cargó.
+
+- **iPhone:** abre la web en Safari → Compartir → **Añadir a pantalla de inicio**.
+- **Android:** abre la web en Chrome → menú ⋮ → **Instalar app** (o «Añadir a la pantalla de inicio»).
+
+Cada vez que se abre, la app pide la página a la red, así que los cambios fusionados en `main` aparecen en uno o dos minutos sin reinstalar nada. Si la app ya estaba abierta, muestra «Hay una versión nueva · Actualizar».
+
+Archivos de la app: `manifest.webmanifest` (nombre, colores e iconos), `sw.js` (guarda la página para usarla sin conexión), `icons/` y `version.json` (identifica cada publicación). Si cambias `sw.js`, cambia también su constante `VERSION`.
+
 Nombre, teléfonos, conductores y flota son datos de ejemplo; los precios son orientativos.
